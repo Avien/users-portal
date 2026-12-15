@@ -34,6 +34,7 @@ This Nx monorepo implements the same users-and-orders domain across Angular, Rea
 - **Canonical real-time Orders state** — HTTP hydration, WebSocket updates, and the Business Agent all derive from the same bounded Orders backend state. [Canonical Orders Store](#-canonical-orders-store)
 - **LLM Business Agent** — a Claude API tool-calling loop over current business data, exposed through one shared Web Component across Angular, React, and Vue. [Deep dive](docs/business-agent.md)
 - **Agentic development workflow** — start with [agent instructions](AGENTS.md) and the [architecture rules](CLAUDE.md), then see how [Nx module boundaries](eslint.config.mjs) enforce import rules and the [AI PR review agent](tools/pr-review-agent.mjs) checks for architecture drift. The [workflow walkthrough](docs/agentic-workflow.md) covers repository Skills, scoped commands, and the custom coding agent.
+  For a concrete example, [PR #28](https://github.com/Avien/users-portal/pull/28) added repository Skill discovery. A [CI smoke check](.github/workflows/ci.yml) verifies that `node tools/agent.mjs --list-skills` finds `new-component` without calling the Claude API.
 
 ## 📦 Project Overview
 
