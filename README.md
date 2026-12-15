@@ -30,10 +30,10 @@ This Nx monorepo implements the same users-and-orders domain across Angular, Rea
 ## 🧭 Architecture Highlights
 
 - **Three framework-native implementations** — Angular, React, and Vue model the same users-and-orders domain through the shared `UserOrdersVm` / `IUsersFacadeInteractions` contract while keeping framework-native state and rendering patterns. [Architecture at a Glance](#-architecture-at-a-glance)
-- **Hybrid Microfrontend** — Angular hosts an independently deployed React remote through Module Federation 2.0 and a framework-agnostic `mount()` contract, with zero React imports in the host. [Deep dive](docs/mfe-architecture.md)
+- **Hybrid Microfrontend** — the [Angular host](apps/users-portal-angular/src/app/react-wrapper/react-wrapper.component.ts) loads the independently deployed [React remote](apps/users-portal-react/src/mount.tsx) through Module Federation 2.0. A framework-agnostic `mount()` contract gives the host a cleanup function without importing React. [Deep dive](docs/mfe-architecture.md)
 - **Canonical real-time Orders state** — HTTP hydration, WebSocket updates, and the Business Agent all derive from the same bounded Orders backend state. [Canonical Orders Store](#-canonical-orders-store)
 - **LLM Business Agent** — a Claude API tool-calling loop over current business data, exposed through one shared Web Component across Angular, React, and Vue. [Deep dive](docs/business-agent.md)
-- **Agentic development workflow** — architecture guardrails live in `CLAUDE.md` and Nx boundaries, with a repository-owned Claude Skill, scoped commands, a hand-built autonomous Claude API agent that can discover Skills, and an automated PR review agent for architecture drift. [Deep dive](docs/agentic-workflow.md)
+- **Agentic development workflow** — start with [agent instructions](AGENTS.md) and the [architecture rules](CLAUDE.md), then see how [Nx module boundaries](eslint.config.mjs) enforce import rules and the [AI PR review agent](tools/pr-review-agent.mjs) checks for architecture drift. The [workflow walkthrough](docs/agentic-workflow.md) covers repository Skills, scoped commands, and the custom coding agent.
 
 ## 📦 Project Overview
 
